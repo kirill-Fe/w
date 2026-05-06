@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SimpleSite | Современная одностраничная страница</title>
+    <!-- Подключаем шрифт Inter для чистого и современного стиля -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- RESET & БАЗОВЫЕ СТИЛИ ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- ШАПКА (HEADER) ---------- */
+        header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-bottom: 1px solid #e9edf2;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 18px 0;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: color 0.25s ease, transform 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        /* ---------- КНОПКИ ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 48px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #2563eb;
+            border: 1.5px solid #2563eb;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: #2563eb;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ---------- HERO СЕКЦИЯ ---------- */
+        .hero {
+            padding: 100px 0 90px;
+            background: linear-gradient(125deg, #f9fcff 0%, #eef4ff 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #0a2540;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #334155;
+            max-width: 620px;
+            margin: 0 auto 36px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ---------- СЕКЦИЯ ВОЗМОЖНОСТЕЙ (FEATURES) ---------- */
+        .features {
+            padding: 90px 0;
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 56px;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title span {
+            background: linear-gradient(120deg, #2563eb, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            padding: 36px 24px;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: all 0.35s ease;
+            text-align: center;
+            border: 1px solid #f0f2f5;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.12);
+            border-color: #dce3ec;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 24px;
+            display: inline-block;
+            background: #eff6ff;
+            padding: 16px;
+            border-radius: 60px;
+            line-height: 1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.65rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .feature-card p {
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        /* ---------- СЕКЦИЯ "О НАС" (ПРОЦЕСС / ПРЕИМУЩЕСТВА) ---------- */
+        .showcase {
+            background-color: #fafcff;
+            padding: 80px 0;
+            border-top: 1px solid #eef2ff;
+            border-bottom: 1px solid #eef2ff;
+        }
+
+        .showcase-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .showcase-text {
+            flex: 1;
+        }
+
+        .showcase-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .showcase-text p {
+            color: #334155;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .showcase-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .showcase-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .check-icon {
+            display: inline-flex;
+            background-color: #2563eb20;
+            color: #2563eb;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .showcase-image {
+            flex: 1;
+            background: linear-gradient(145deg, #e9f0ff, #ffffff);
+            padding: 40px 20px;
+            border-radius: 48px;
+            text-align: center;
+            font-size: 5rem;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02), 0 12px 24px -12px rgba(0,0,0,0.1);
+        }
+
+        /* ---------- CTA СЕКЦИЯ (ПРИЗЫВ) ---------- */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(105deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            opacity: 0.85;
+        }
+
+        .cta-section .btn {
+            background-color: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .cta-section .btn:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-3px);
+            color: #0f172a;
+        }
+
+        /* ---------- ФУТЕР ---------- */
+        footer {
+            background-color: #030712;
+            color: #94a3b8;
+            padding: 45px 0 35px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: #3b82f6;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+
+        /* ---------- АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА) ---------- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding: 70px 0 60px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 40px;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .features-grid {
+                gap: 24px;
+            }
+
+            .feature-card {
+                padding: 28px 16px;
+            }
+
+            .showcase-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .showcase-list li {
+                justify-content: center;
+            }
+
+            .showcase-image {
+                order: -1;
+                width: 100%;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .btn {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="logo">✦ SimpleSite</div>
+        <div class="nav-links">
+            <a href="#">Главная</a>
+            <a href="#features">Возможности</a>
+            <a href="#about">О нас</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero блок -->
+    <section class="hero">
+        <div class="container">
+            <h1>Дизайн, который вдохновляет</h1>
+            <p>Создаём современные, быстрые и адаптивные веб-страницы. Ваш идеальный старт в цифровом пространстве.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn">Начать проект</a>
+                <a href="#" class="btn btn-outline">Узнать больше</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция возможностей (Features) с якорем -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают <span>SimpleSite</span>?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Молниеносная скорость</h3>
+                    <p>Оптимизированный код и лёгкая структура гарантируют загрузку за доли секунды.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Адаптивный дизайн</h3>
+                    <p>Идеально смотрится на любом устройстве: от смартфона до широкоформатного монитора.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3>Гибкость и простота</h3>
+                    <p>Лёгкая кастомизация, чистый код и возможность масштабирования под любые задачи.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция с преимуществами / качественный блок о нас -->
+    <section id="about" class="showcase">
+        <div class="container showcase-inner">
+            <div class="showcase-text">
+                <h2>Создаём ценность вместе с вами</h2>
+                <p>Мы не просто делаем красивые страницы — мы разрабатываем эффективный инструмент для вашего бизнеса. Каждый элемент продуман до мелочей.</p>
+                <ul class="showcase-list">
+                    <li><span class="check-icon">✓</span> Индивидуальный подход к каждому проекту</li>
+                    <li><span class="check-icon">✓</span> Современный UI/UX и плавные анимации</li>
+                    <li><span class="check-icon">✓</span> Кроссбраузерная совместимость и чистая вёрстка</li>
+                    <li><span class="check-icon">✓</span> Поддержка и консультации на всех этапах</li>
+                </ul>
+                <a href="#" class="btn" style="margin-top: 16px;">Обсудить идею</a>
+            </div>
+            <div class="showcase-image">
+                ✨ 🚀 💡
+                <p style="font-size: 1rem; margin-top: 20px; color:#2563eb; font-weight: 500;">Ваш успех — наша цель</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию (CTA) -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2>Готовы вывести проект на новый уровень?</h2>
+            <p>Свяжитесь с нами прямо сейчас, и мы создадим уникальную страницу, которая будет работать на вас 24/7.</p>
+            <a href="#" class="btn">Написать нам →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <div class="footer-links">
+            <a href="#">О компании</a>
+            <a href="#">Портфолио</a>
+            <a href="#">Блог</a>
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Поддержка</a>
+        </div>
+        <div class="copyright">
+            © 2025 SimpleSite — современные веб-решения. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<!-- Небольшая заметка: все ссылки-якоря ведут на секции, плавная прокрутка обеспечена CSS -->
+</body>
+</html>
